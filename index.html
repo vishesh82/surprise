@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Somya 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #ffe6e6, #fff5f5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .envelope {
+      position: relative;
+      width: 250px;
+      height: 180px;
+      background: #ffb6c1;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #ff9aa2;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transition: transform 0.8s ease;
+      transform-origin: top;
+    }
+
+    .letter {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 70%;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      font-size: 16px;
+      color: #444;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 4s infinite;
+      opacity: 0.8;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-200px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .letter {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <p>Somyaahh 💖<br>
+      I love you veryyy muchhh<br>
+      and would youuuu beee mineee foreverrrr 💌</p>
+    </div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" src="love_song.mp3" preload="auto"></audio>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const bgMusic = document.getElementById('bgMusic');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      createHearts();
+
+      // Play music when opening
+      if (envelope.classList.contains('open')) {
+        bgMusic.play().catch(() => {
+          console.log('Autoplay blocked — click again to start music');
+        });
+      } else {
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+      }
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.bottom = '0px';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+        heart.style.background = ['#ff9aa2', '#ffb6c1', '#ffc1cc'][Math.floor(Math.random() * 3)];
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
